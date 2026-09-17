@@ -2,6 +2,12 @@ return {
   {
     "olimorris/onedarkpro.nvim",
     priority = 1000,
+    opts = {
+      options = {
+        transparency = true,
+        lualine_transparency = true,
+      },
+    },
   },
   {
     "LazyVim/LazyVim",
