@@ -1,3 +1,7 @@
 .DS_Store
 lazy-lock.json
 **/.DS_Store
+
+# Pix Agent
+.pi/
+.pi-lens/
