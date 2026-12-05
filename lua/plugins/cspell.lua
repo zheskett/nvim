@@ -2,6 +2,25 @@ local dict_dir = vim.fn.stdpath("data") .. "/cspell"
 local dict_file = dict_dir .. "/words.txt"
 local config_file = dict_dir .. "/cspell.json"
 
+local function ensure_files()
+  vim.fn.mkdir(dict_dir, "p")
+  if vim.fn.filereadable(dict_file) == 0 then
+    io.open(dict_file, "w"):close()
+  end
+  if vim.fn.filereadable(config_file) == 0 then
+    local f = assert(io.open(config_file, "w"))
+    f:write(vim.json.encode({
+      version = "0.2",
+      language = "en",
+      dictionaryDefinitions = { { name = "custom", path = dict_file, addWords = true } },
+      dictionaries = { "custom" },
+    }))
+    f:close()
+  end
+end
+
+ensure_files()
+
 local function add_word()
   local word = vim.fn.expand("<cword>")
   if word == "" then
