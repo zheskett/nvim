@@ -61,6 +61,7 @@ return {
       { "<leader>cw", add_word, desc = "Add word to cspell dictionary" },
     },
     opts = {
+      events = { "BufWritePost", "BufReadPost" },
       linters_by_ft = {
         ["*"] = { "cspell" },
       },
