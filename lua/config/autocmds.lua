@@ -25,7 +25,14 @@ vim.api.nvim_create_autocmd("InsertLeave", {
     local buf = event.buf
     local opts = vim.bo[buf]
     if opts.filetype == "rust" and opts.buftype == "" and not opts.readonly and vim.api.nvim_buf_get_name(buf) ~= "" then
-      vim.cmd.update()
+      local vars = vim.b[buf]
+      local autoformat = vars.autoformat
+      vars.autoformat = false
+      local ok, err = pcall(vim.cmd.update)
+      vars.autoformat = autoformat
+      if not ok then
+        error(err, 0)
+      end
     end
   end,
 })
