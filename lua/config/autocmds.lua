@@ -16,3 +16,16 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.wrap = true
   end,
 })
+
+vim.api.nvim_create_autocmd("InsertLeave", {
+  group = vim.api.nvim_create_augroup("rust_autosave", { clear = true }),
+  desc = "Save Rust edits for rust-analyzer's on-save check",
+  nested = true,
+  callback = function(event)
+    local buf = event.buf
+    local opts = vim.bo[buf]
+    if opts.filetype == "rust" and opts.buftype == "" and not opts.readonly and vim.api.nvim_buf_get_name(buf) ~= "" then
+      vim.cmd.update()
+    end
+  end,
+})
