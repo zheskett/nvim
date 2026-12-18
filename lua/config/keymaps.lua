@@ -2,6 +2,10 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
+require("which-key").add({
+  { "zq", desc = "Add multicursors with a motion", mode = { "n", "x" } },
+})
+
 -- pi-nvim
 require("which-key").add({
   { "<leader>a", group = "ai", mode = { "n", "v" } },
