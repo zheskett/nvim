@@ -18,6 +18,8 @@ require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+    -- Follow main until a release includes the multicursor Escape fix.
+    { "LazyVim/LazyVim", branch = "main", version = false },
     -- import/override with your plugins
     { import = "plugins" },
   },
