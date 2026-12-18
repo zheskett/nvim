@@ -17,10 +17,13 @@ vim.api.nvim_create_autocmd({ "BufWinLeave", "BufWinEnter" }, {
       return
     end
 
+    -- The old default view can restore the LSP fold expression.
     if event.event == "BufWinLeave" then
-      vim.cmd.mkview()
+      vim.cmd("mkview 1")
     else
-      vim.cmd("silent! loadview")
+      local view = vim.fn.winsaveview()
+      vim.cmd("silent! loadview 1")
+      vim.fn.winrestview(view)
     end
   end,
 })
