@@ -9,6 +9,22 @@
 
 vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
+vim.api.nvim_create_autocmd({ "BufWinLeave", "BufWinEnter" }, {
+  group = vim.api.nvim_create_augroup("persistent_folds", { clear = true }),
+  desc = "Save and restore folds for named file buffers",
+  callback = function(event)
+    if vim.bo[event.buf].buftype ~= "" or vim.api.nvim_buf_get_name(event.buf) == "" then
+      return
+    end
+
+    if event.event == "BufWinLeave" then
+      vim.cmd.mkview()
+    else
+      vim.cmd("silent! loadview")
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd("InsertLeave", {
   group = vim.api.nvim_create_augroup("rust_autosave", { clear = true }),
   desc = "Save Rust edits for rust-analyzer's on-save check",
